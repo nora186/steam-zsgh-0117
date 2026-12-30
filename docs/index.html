@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動茲．動茲．疫起享瘦｜中山女高 STEAM 研習</title>
+<meta name="description" content="一塊 micro:bit，把孩子自己的健康問題做成一台運動機台。中山女高 STEAM 研習簡報。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage">
+<svg id="court" viewBox="0 0 3840 3000" fill="none" stroke-width="13" aria-hidden="true">
+<path d="M0 1500H3840M1920 0V3000" stroke="#FF5A00"/><circle cx="1920" cy="1500" r="330" stroke="#FF5A00"/><path d="M500 0V3000M3340 0V3000M500 700H3340M500 2300H3340" stroke="#1746FF"/><path d="M500 1000A640 640 0 0 1 500 2000M3340 1000A640 640 0 0 0 3340 2000" stroke="#00775C"/><path d="M1000 0V3000M2840 0V3000" stroke="#FFC400"/></svg>
+<canvas id="gl" width="1920" height="1080" aria-hidden="true"></canvas>
+<div id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- === 開場 === -->
+<section class="slide" data-t="封面" data-court="0" data-note="開場前把這頁放著。O＝目錄，N＝講稿，F＝全螢幕，方向鍵或簡報筆換頁。">
+<img class="art r" src="assets/img/cover.jpg" alt="孩子握著電路板往上跳，旁邊的燈柱跟著亮起來">
+<h1 class="p xl" style="left:110px;top:225px"><span class="r" style="display:block;--d:.15s">動茲．動茲．</span><span class="r g" style="display:block;--d:.3s">疫起享瘦</span></h1>
+<p class="p r b" style="left:116px;top:620px;font-size:46px;line-height:1.5;--d:.5s">孩子把自己的健康問題，<br>做成一台運動機台。</p>
+<p class="p r cap" style="left:116px;top:890px;--d:.7s;font-size:30px">中山女高 STEAM 研習　116.1.17<br><b>周凡淇</b>　臺北市數位學習中心</p></section>
+
+<section class="slide" data-t="站起來，跳 20 下" data-note="先不介紹自己，直接請大家站起來。掃碼開網頁、按「開始」並允許動作感測，手機握緊跳 20 下，自己心裡數。&#10;iPhone 用相機掃碼後以 Safari 開啟；用 LINE 內建瀏覽器可能收不到感測。&#10;不方便跳的老師握著手機揮 20 下也可以。約 4 分鐘。">
+<h2 class="p xxl" style="left:110px;top:150px"><span class="slam" style="display:block">站起來。</span><span class="slam o" style="display:block;--d:.5s">跳 20 下。</span></h2>
+<p class="p r" style="left:120px;top:730px;font-size:48px;--d:1s">手機握緊，自己心裡數。<br>跳完，看手機說你跳了幾下。</p>
+<a href="jump.html" target="_blank" class="p r x" style="right:130px;top:250px;--d:.9s"><img src="assets/img/qr.svg" alt="計數網頁的 QR code" style="width:520px;height:520px;display:block"></a>
+<p class="p r cap" style="right:130px;width:520px;top:795px;text-align:center;--d:1s">次數只留在你的手機上</p></section>
+
+<section class="slide" data-t="你數 20，手機數幾下？" data-note="請幾位老師喊出手機的數字，輸入後按 Enter。找差最多的那位，問他剛剛怎麼跳、手機怎麼拿。&#10;先不要解釋原因，留到後面。約 3 分鐘。">
+<h2 class="p l" style="left:110px;top:110px"><span class="r" style="display:block">你數 20。</span><span class="r mg" style="display:block;--d:.15s">手機數幾下？</span></h2>
+<div class="p r" style="left:1130px;top:180px;display:flex;gap:36px;align-items:center;--d:.3s"><input class="n" id="val" inputmode="numeric" aria-label="手機測到的次數"><button class="btn" id="add">放上去</button></div>
+<svg class="p" id="live" viewBox="0 0 1620 260" style="left:110px;top:560px;width:1680px;height:270px;overflow:visible"></svg>
+<p class="p b" id="worst" style="left:120px;top:910px;font-size:46px"></p></section>
+
+<section class="slide" data-t="跳 50 下，機器說 119" data-gl="119|300|-10|1130|42" data-note="這是五年級學生用自己寫的 micro:bit 程式測的：實際跳 50 下，機器顯示 119。&#10;按下一步：同一台機器（501 班器材 2），換 B 組同學跳 50 下，測到 47。&#10;問老師：機器壞了嗎？程式一樣，差在哪裡？">
+<h2 class="p l" style="left:110px;top:120px"><span class="r" style="display:block">五年級學生</span><span class="r" style="display:block;--d:.1s">跳了 50 下。</span></h2>
+<p class="p r" style="left:116px;top:420px;font-size:48px;--d:.4s">自己寫的機器說：</p>
+<div class="p fb num o" style="left:900px;top:300px;font-size:560px">119</div>
+<p class="p b" data-step="1" style="left:116px;top:800px;font-size:60px;line-height:1.4">同一台機器，換一個同學跳 50 下：<span class="gr" style="font-size:130px;line-height:1">47</span></p>
+<p class="p cap" style="left:116px;bottom:44px">西湖國小 501 班，器材 2 的實測紀錄</p></section>
+
+<!-- === 模組一 === -->
+<section class="slide" data-t="疫情之後" data-court="0" data-note="回到課程的起點。111 年度教育部中小學數位學習深耕計畫，西湖國小。疫情期間居家線上上課，回到學校後，健康中心的資料讓老師們開始擔心。">
+<img class="art r" src="assets/img/home.jpg" alt="孩子窩在筆電前，窗外的籃球架沒有人">
+<h2 class="p l" style="left:1010px;top:250px"><span class="r" style="display:block;--d:.3s">在家上課</span><span class="r" style="display:block;--d:.45s">的那段日子，</span><span class="r o" style="display:block;--d:.7s">身體記得。</span></h2>
+<p class="p r cap" style="left:1016px;top:720px;font-size:32px;--d:1s">臺北市內湖區西湖國小<br>111 年度教育部中小學數位學習深耕計畫</p></section>
+
+<section class="slide" data-t="體重適中的，少了 26 人" data-note="先讓老師自己看圖說話，再按下一步。&#10;大家的直覺是「都變胖了」。拆開看：過重與超重多 13 人，過輕也多了 12 人。所以題目不是「減肥」，是「體能」。&#10;資料：學校二到六年級體重測量結果統計長條圖，109 與 110 兩年對照；人數由圖上長條讀出，109 年共 387 人、110 年共 386 人。原圖沒有說明疫情以外的因素，不能直接說是疫情造成。">
+<h2 class="p l r" style="left:110px;top:90px">體重適中的孩子</h2>
+<svg class="p" id="wt" viewBox="0 0 980 670" style="left:110px;top:280px;width:1000px;height:684px;overflow:visible"></svg>
+<p class="p r cap" style="left:116px;bottom:38px;--d:.6s">西湖國小體重測量統計，<b class="bl">藍 109 年</b>、<b class="o">橘 110 年</b>；人數由原統計圖讀出</p>
+<div class="p slam num o" style="left:1220px;top:270px;font-size:330px;--d:1.4s">−26</div>
+<p class="p r b" style="left:1240px;top:585px;font-size:46px;--d:1.7s">人，他們去哪了？</p>
+<div class="p" data-step="1" style="left:1240px;top:710px;display:flex;gap:80px"><p style="line-height:1.3"><span class="num mg" style="font-size:130px">+13</span><br><b>過重、超重</b></p><p style="line-height:1.3"><span class="num bl" style="font-size:130px">+12</span><br><b>過輕</b></p></div></section>
+
+<section class="slide" data-t="四年級的數學課" data-note="同一張圖，直接拿去四年級數學課：報讀真實的統計圖，再接健體課的 BMI 與體適能增強計畫。共 4 節。&#10;學生把想法寫在 Padlet，一格只寫一個，再分類、訂標題。&#10;重點：問題是學生自己從數據裡讀出來的，不是老師宣布的。">
+<h2 class="p m r" style="left:110px;top:100px">這張圖，直接搬進四年級數學課。</h2>
+<ol style="list-style:none">
+<li class="p r x b" style="left:110px;top:290px;font-size:70px;--d:.2s">這些圖讓你想到什麼？</li>
+<li class="p r x b bl" style="left:270px;top:430px;font-size:70px;--d:.35s">為什麼會出現這樣的現象？</li>
+<li class="p r x b mg" style="left:430px;top:570px;font-size:70px;--d:.5s">有什麼好方法，維持好視力、好體力？</li>
+<li class="p r x b o" style="left:590px;top:710px;font-size:70px;--d:.65s">把同樣的想法放一起，訂上標題。</li></ol>
+<p class="p r cap" style="left:116px;bottom:60px;font-size:32px;--d:.9s">模組一〈體力大不同〉　四年級　數學．健體　4 節</p></section>
+
+<section class="slide" data-t="驅動問題" data-gl="?|640|20|640|44" data-note="全學年、三個模組、好幾個領域，都在回答這一題。給老師 10 秒讀題，不要急著往下。">
+<h2 class="p xl" style="left:110px;top:220px"><span class="r" style="display:block">如何解決</span><span class="r" style="display:block;--d:.12s">疫情下的</span><span class="r o" style="display:block;--d:.24s">體能問題？</span></h2>
+<div class="p fb num mg" style="left:1300px;top:200px;font-size:700px">？</div>
+<p class="p r" style="left:118px;top:830px;font-size:44px;--d:.5s">一題，用一整個學年回答。</p></section>
+
+<section class="slide" data-t="三個模組" data-note="一：體力大不同，四年級，讀數據。二：動茲知多少，五年級，做機器。三：疫起 SHOW，五年級，做成作品給別人玩。&#10;計畫裡的節數：資訊（校訂）16 節，加健體（部定）2 節。&#10;主持人可以問：貴校如果做，哪一科先開始？">
+<h2 class="p m r" style="left:110px;top:90px">讀懂它、量到它、讓人想玩它</h2>
+<div class="p r" style="left:110px;top:640px;width:540px;height:340px;background:var(--blue);color:#fff;padding:36px 40px;--d:.15s"><p class="b" style="font-size:58px;line-height:1.3">體力大不同</p><p class="s">四年級<br>數學、健體</p></div>
+<div class="p r" style="left:670px;top:460px;width:540px;height:520px;background:var(--mag);color:#fff;padding:36px 40px;--d:.35s"><p class="b" style="font-size:58px;line-height:1.3">動茲知多少</p><p class="s">五年級<br>資訊、健體</p><p class="s" style="margin-top:34px">感測、變數、燈條、無線</p></div>
+<div class="p r" style="left:1230px;top:260px;width:540px;height:720px;background:var(--orange);color:#fff;padding:36px 40px;--d:.55s"><p class="b" style="font-size:58px;line-height:1.3">疫起 SHOW</p><p class="s">五年級<br>藝文、資訊、語文、數學</p><p class="s" style="margin-top:34px">設計圖、雷雕、3D 列印、<br>灌模、彩繪、發表</p></div></section>
+
+<!-- === 動物園計數器 === -->
+<section class="slide" data-t="這有什麼好教的？" data-court="0" data-note="做運動機台之前，先做一個暖身專題：動物園入園人數計數器。按 A 加一、按 B 減一。&#10;我當時心裡想的是：這個小專題有什麼好教的？">
+<img class="art r" src="assets/img/zoo.jpg" alt="孩子在動物園門口用電路板數人">
+<p class="p r b" style="left:116px;top:190px;font-size:50px;--d:.2s">動物園入園人數計數器</p>
+<p class="p r" style="left:116px;top:275px;font-size:44px;--d:.35s">按 A 加一，按 B 減一。</p>
+<h2 class="p l" style="left:110px;top:470px"><span class="r" style="display:block;--d:.8s">「這有什麼</span><span class="r o" style="display:block;--d:.95s">好教的？」</span></h2>
+<p class="p r cap" style="left:118px;top:770px;font-size:32px;--d:1.2s">我自己，上課之前</p></section>
+
+<section class="slide" data-t="90 秒：你會加什麼功能？" data-note="兩兩一組，90 秒，寫下你想加的功能，越多越好。按按鈕開始倒數，再按一次重設。&#10;收 5、6 個答案寫在白板上，等一下跟學生比。">
+<h2 class="p xl" style="left:110px;top:170px"><span class="r" style="display:block">換你當售票員。</span><span class="r mg" style="display:block;--d:.15s">你還要什麼功能？</span></h2>
+<p class="p r" style="left:118px;top:600px;font-size:50px;--d:.4s">兩兩一組，寫越多越好。</p>
+<button class="btn p r" data-timer="90" style="left:118px;top:760px;font-size:76px;min-width:470px;--d:.6s">90 秒</button></section>
+
+<section class="slide" data-t="第一次學程式的學生說" data-note="一個一個按出來，每出現一個就問：剛剛有人想到嗎？&#10;這是 2023 年 3 月在日新科技中心的反思：老師的發想，不及第一次學程式的學生廣。">
+<h2 class="p m r" style="left:110px;top:90px">第一次學程式的五年級說</h2>
+<p class="p b" data-step="1" style="left:110px;top:270px;font-size:72px">晃到它，數字<span class="o">不可以變</span></p>
+<p class="p b" data-step="2" style="left:760px;top:400px;font-size:72px">一開機要有<span class="mg">動畫</span></p>
+<p class="p b" data-step="3" style="left:200px;top:530px;font-size:72px">一次來一團，要能<span class="bl">加 10、減 10</span></p>
+<p class="p b" data-step="4" style="left:640px;top:660px;font-size:72px">超過 1000 人要<span class="o">提醒我</span></p>
+<p class="p b" data-step="5" style="left:110px;top:790px;font-size:72px">人數<span class="gr">不可以小於 0</span></p>
+<p class="p cap" data-step="6" style="left:116px;bottom:50px;font-size:36px;color:var(--ink)"><b>我想到的，比他們少。</b></p></section>
+
+<section class="slide" data-t="需求表：防呆" data-note="先討論、老師記錄，再請學生把功能翻成「程式設計需求表」，寫完才碰電腦。&#10;請老師看左下角學生自己寫的字：晃動不影響變數、防呆、感應錯誤。這是五年級。&#10;按下一步放大重點。">
+<img class="ph r x" src="assets/img/need.jpg" alt="學生手寫的程式設計需求表" style="left:110px;top:60px;width:850px;height:960px">
+<h2 class="p l" style="left:1050px;top:150px"><span class="r" style="display:block;--d:.2s">先寫需求，</span><span class="r" style="display:block;--d:.35s">再碰電腦。</span></h2>
+<p class="p r" style="left:1056px;top:460px;--d:.5s">說得出「我要什麼」，<br>才寫得出「程式要做什麼」。</p>
+<div data-step="1" class="p" style="left:1050px;top:660px"><p class="cap" style="font-size:32px">五年級學生自己寫下兩個字</p><p class="b g" style="font-size:210px;line-height:1.2">防呆</p></div></section>
+
+<!-- === 模組二 === -->
+<section class="slide" data-t="兩塊積木，量到運動" data-note="micro:bit 內建加速度感測，「晃動」就是一個事件。兩塊積木就能把運動變成數字。&#10;影片是修掉閃爍之後的版本：手一晃，燈條就跟著亮。&#10;素材：校內教學影片。">
+<h2 class="p l" style="left:110px;top:110px"><span class="r" style="display:block">兩塊積木，</span><span class="r mg" style="display:block;--d:.15s">量到運動。</span></h2>
+<div class="p blk k-in r" style="left:116px;top:470px;font-size:46px;--d:.4s">當姿勢 <em>晃動</em> 發生<span class="blk k-var" style="font-size:46px">變數 <em>運動量</em> 改變 <u>1</u></span></div>
+<p class="p r" style="left:116px;top:800px;--d:.6s">握著它跳，數字就往上加。</p>
+<video class="ph r x" src="assets/video/led.mp4" muted loop playsinline preload="metadata" style="right:0;top:0;width:940px;height:1080px;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%);--d:.3s"></video></section>
+
+<section class="slide" data-t="帶進體育館" data-court="0" data-note="帶上自己寫的裝置去體育館：跳繩 50 下、跑 50 步、仰臥起坐 10 下。&#10;一人動、一人數、一人記錄機器的數字。2023 年 5 月實測，三個班。">
+<img class="art" src="assets/img/gym.jpg" alt="學生在體育館實測運動偵測裝置">
+<h2 class="p l slam" style="left:0;bottom:90px;background:var(--orange);color:#fff;padding:26px 70px 34px 110px;--d:.4s">帶上裝置，去運動！</h2></section>
+
+<section class="slide" data-t="36 次跳繩，幾次準？" data-note="每個點是一次測試，三列是三個班。中間粗線是「剛好」，綠帶是誤差一成以內。&#10;跳繩 36 次裡 12 次落在綠帶；點上方標籤可切換跑步、仰臥起坐。&#10;請學生算誤差率：｜測得−實際｜÷ 實際。數學課的百分率，在這裡有了用途。&#10;學生的發現：每個人的姿勢都不太一樣。&#10;501 班沒有做仰臥起坐。">
+<h2 class="p l r" style="left:110px;top:70px"><span class="num gr" id="hit" style="font-size:190px">12</span> 次準，<span style="font-size:78px">測了 <span id="all">36</span> 次</span></h2>
+<div class="p r" style="left:1180px;top:200px;--d:.2s"><button class="tab" data-k="跳繩">跳繩 50 下</button><button class="tab" data-k="跑步">跑 50 步</button><button class="tab" data-k="仰臥起坐">仰臥起坐</button></div>
+<svg class="p" id="dots" viewBox="0 0 1640 520" style="left:110px;top:330px;width:1680px;height:533px;overflow:visible"></svg>
+<p class="p r cap" style="left:116px;bottom:50px;font-size:30px;--d:.4s">機器測到的次數是實際的幾倍。<b class="gr">綠色</b>＝誤差在一成以內。501、502、503 三班學生實測。</p></section>
+
+<section class="slide" data-t="不必準，要好玩" data-gl="好玩|330|-120|1080|30" data-note="這是整個課程的轉折。追求準，會走進調參數的死路，而且每個人姿勢不同，永遠不會準。&#10;回到原本的問題：我們要的是大家願意動。所以評量裡有一條：學生能說明，運動量不需要準確，而是需要好玩。&#10;需求變了，設計就跟著變：從顯示數字，變成亮燈的機台。">
+<h2 class="p" style="left:110px;top:110px"><span class="r" style="display:block;font-size:112px;color:var(--soft)">運動量不必準，</span><span class="r" style="display:block;font-size:158px;--d:.4s">它要</span></h2>
+<div class="p fb g b" style="left:800px;top:330px;font-size:480px;line-height:1.2">好玩</div>
+<p class="p r" style="left:116px;bottom:60px;font-size:42px;--d:1s">我們要的不是計步器，是讓人<b>願意動</b>的東西。</p></section>
+
+<section class="slide" id="sim" data-t="運動機台（可以玩）" data-gl="tower" data-note="空白鍵＝跳一下，簡報筆或方向鍵才是換頁。請一位老師上台真的跳，你在旁邊按。&#10;先只玩、不解釋：你看到什麼？（WSQ：看、摘要、提問）→ 動就上升，不動就一直掉。&#10;再把「最大值」關掉，連按二十幾下，停手：燈為什麼不掉？&#10;再把「最小值」關掉，放著十秒再跳：為什麼跳了也不亮？&#10;讓老師自己說出為什麼要限制最大、最小值。約 6 分鐘。">
+<h2 class="p xl r" style="left:110px;top:80px">別讓它<span class="o">掉下來</span></h2>
+<div class="p r" style="left:116px;top:330px;display:flex;align-items:flex-end;gap:36px;--d:.2s"><p class="b" style="font-size:44px">運動量</p><span class="num mg" id="lv" style="font-size:210px;min-width:330px">0</span></div>
+<p class="p" id="hint" style="left:116px;top:560px;width:900px;font-size:36px;min-height:110px" aria-live="off"></p>
+<div class="p" style="left:116px;top:700px;display:grid;gap:22px"><button class="sw" id="swMax" role="switch" aria-checked="true"><i></i>限制最大值：8</button><button class="sw" id="swMin" role="switch" aria-checked="true"><i></i>限制最小值：0</button></div>
+<button class="btn p" id="jumpBtn" style="left:116px;top:890px">跳！（空白鍵）</button></section>
+
+<section class="slide" data-t="兩個「如果」" data-note="剛才玩出來的規則，寫成程式就是兩個「如果」。&#10;左：晃動時，還沒滿才加一。右：每半秒，還有剩才扣一。&#10;燈條只有 8 顆，所以上限是 8。&#10;教學影片：增加運動量且限制最大值；隨時間減少且限制最小值。">
+<h2 class="p l r" style="left:110px;top:90px">玩懂了，程式只是<span class="g">兩個「如果」</span></h2>
+<div class="p blk k-in r" style="left:116px;top:350px;font-size:42px;--d:.2s">當姿勢 <em>晃動</em> 發生<span class="blk k-if" style="font-size:42px">如果 <em>運動量</em> ＜ <u>8</u> 那麼<span class="blk k-var" style="font-size:42px">變數 <em>運動量</em> 改變 <u>1</u></span></span></div>
+<div class="p blk k-loop r" style="left:980px;top:350px;font-size:42px;--d:.4s">每隔 <u>500</u> 毫秒<span class="blk k-if" style="font-size:42px">如果 <em>運動量</em> ＞ <u>0</u> 那麼<span class="blk k-var" style="font-size:42px">變數 <em>運動量</em> 改變 <u>−1</u></span></span></div>
+<p class="p r b" style="left:116px;top:790px;font-size:52px;--d:.7s">還沒滿，才加。</p><p class="p r b" style="left:980px;top:790px;font-size:52px;--d:.8s">還有剩，才扣。</p>
+<p class="p r cap" style="left:116px;bottom:60px;font-size:30px;--d:1s">教學影片：<a href="https://youtu.be/gSQ4_kw1lAw" target="_blank">限制最大值</a>　<a href="https://youtu.be/S4WGTUok4qI" target="_blank">限制最小值</a>　<a href="https://youtu.be/9Jb0FLOYyoU" target="_blank">用燈條顯示運動量</a></p></section>
+
+<section class="slide" data-t="這麼多零件，怎麼教？" data-note="micro:bit 加擴充板加各種元件，一個老師面對全班，進度一定散開。&#10;問老師：你會選哪一個？為什麼？（沒有標準答案）&#10;我的做法是把操作錄成短影片讓學生自己重看，老師的時間留給各組的問題。">
+<img class="ph r x" src="assets/img/wire.jpg" alt="學生接 micro:bit 擴充板的手部特寫" style="left:0;top:0;width:820px;height:1080px;object-position:75% 50%;clip-path:polygon(0 0,100% 0,84% 100%,0 100%)">
+<h2 class="p l" style="left:900px;top:130px"><span class="r" style="display:block;--d:.2s">板子、擴充板、</span><span class="r" style="display:block;--d:.3s">燈條、線……</span><span class="r mg" style="display:block;--d:.5s">怎麼教？</span></h2>
+<div class="p" data-step="1" style="left:900px;top:610px"><p class="b bl" style="font-size:64px;line-height:1.3">錄影解說</p><p>卡住就倒回去看</p></div>
+<div class="p" data-step="1" style="left:1380px;top:610px"><p class="b o" style="font-size:64px;line-height:1.3">分組協同</p><p>組員先互相救</p></div>
+<p class="p" data-step="2" style="left:900px;top:850px;font-size:44px">你的班，會選哪一個？</p></section>
+
+<section class="slide" data-t="無線：設為，不是改變" data-note="單機變雙機：手上一塊負責感測，機台一塊負責亮燈，用廣播連起來。&#10;教學重點是「覆蓋變數」。傳「我現在是 5」，漏接一次，下一次就補回來；傳「加 1」，漏掉就永遠少一次。&#10;沒有實體機時可以用 multi editor 模擬兩塊板子。">
+<h2 class="p l r" style="left:110px;top:80px">你在跳，<span class="g">那邊在亮</span></h2>
+<svg class="p r" viewBox="0 0 1700 330" style="left:110px;top:270px;width:1680px;height:326px;--d:.2s" aria-label="手上的板子用廣播把運動量傳給機台">
+<g><rect x="20" y="70" width="290" height="220" rx="26" fill="#0E1538"/><g fill="#FF3B30" id="mb"><rect x="125" y="120" width="16" height="26"/><rect x="155" y="120" width="16" height="26"/><rect x="185" y="120" width="16" height="26"/><rect x="125" y="155" width="16" height="26"/><rect x="125" y="190" width="16" height="26"/><rect x="155" y="190" width="16" height="26"/><rect x="185" y="190" width="16" height="26"/><rect x="185" y="225" width="16" height="26"/><rect x="125" y="225" width="16" height="26"/><rect x="155" y="225" width="16" height="26"/></g></g>
+<g fill="none" stroke="#E0218A" stroke-width="14" stroke-linecap="round"><path class="wave" d="M400 90Q520 180 400 270"/><path class="wave" style="animation-delay:.5s" d="M520 60Q680 180 520 300"/><path class="wave" style="animation-delay:1s" d="M660 30Q850 180 660 330"/></g>
+<g><rect x="960" y="110" width="80" height="140" fill="#1746FF"/><rect x="1050" y="110" width="80" height="140" fill="#4B3CF5"/><rect x="1140" y="110" width="80" height="140" fill="#7A2EE8"/><rect x="1230" y="110" width="80" height="140" fill="#A628CF"/><rect class="blink" x="1320" y="110" width="80" height="140" fill="#D022A4"/><rect x="1410" y="110" width="80" height="140" fill="#D5DAE4"/><rect x="1500" y="110" width="80" height="140" fill="#D5DAE4"/><rect x="1590" y="110" width="80" height="140" fill="#D5DAE4"/></g></svg>
+<div class="p" data-step="1" style="left:116px;top:660px"><p class="blk k-var" style="font-size:44px">運動量 <b>改變</b> <u>1</u></p><p style="margin-top:20px">漏接一次，就永遠少一次。</p></div>
+<div class="p" data-step="2" style="left:980px;top:660px"><p class="blk k-var" style="font-size:44px">運動量 <b>設為</b> <u>收到的數字</u></p><p style="margin-top:20px"><b class="gr">漏接一次，下一次就補回來。</b></p></div>
+<p class="p cap r" style="left:116px;bottom:50px;font-size:30px;--d:.6s">沒有實體板也能試：<a href="https://makecode.microbit.org/---multi#" target="_blank">MakeCode 雙機模擬</a>　<a href="https://makecode.microbit.org/32913-03636-42109-34148" target="_blank">課程範例程式</a></p></section>
+
+<!-- === 模組三 === -->
+<section class="slide" data-t="疫起 SHOW" data-court="0" data-note="程式會動了，但沒有人會想玩一塊電路板。接下來換藝文課主場：設計圖、雷雕、3D 列印、真空塑型、灌模、彩繪。&#10;社區資源：臺大機械系校友協助。">
+<img class="art r" src="assets/img/maker.jpg" alt="三個孩子一起製作遊戲機台">
+<h2 class="p l" style="left:1130px;top:260px"><span class="r" style="display:block;--d:.3s">沒有人想玩</span><span class="r" style="display:block;--d:.45s">一塊電路板。</span></h2>
+<p class="p r b o" style="left:1136px;top:610px;font-size:64px;line-height:1.4;--d:.9s">所以，<br>把它變成機台。</p></section>
+
+<section class="slide" data-t="打地鼠：從鉛筆到機台" data-court=".1" data-note="左邊是第一組的設計圖：三隻地鼠、得分、右邊有遊戲規則，連尺寸 60 乘 45 公分都標了。&#10;按下一步，看做出來的樣子。設計圖上的地鼠真的長出來了。&#10;學生說這台是用來練專注力的。">
+<img class="ph r" src="assets/img/draw1.jpg" alt="打地鼠機台的鉛筆設計圖" style="left:110px;top:200px;width:1030px;height:750px">
+<img class="ph" data-step="1" src="assets/img/make1.jpg" alt="完成的打地鼠機台" style="left:1090px;top:0;width:830px;height:1080px;object-position:60% 50%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)">
+<h2 class="p m r" style="left:110px;top:64px">他們畫了一台打地鼠。</h2></section>
+
+<section class="slide" data-t="九宮格與跑步機" data-court=".1" data-note="第二組九宮格投球、第三組計時跑步機。上排設計圖，下排成品。&#10;設計圖上有電路配置、micro:bit 的位置、怎麼戴在手上。">
+<h2 class="p m r" style="left:110px;top:50px">然後，<span class="o">全部做出來了。</span></h2>
+<img class="ph r" src="assets/img/draw2.jpg" alt="九宮格設計圖" style="left:110px;top:200px;width:460px;height:326px;--d:.1s"><img class="ph r" src="assets/img/make2.jpg" alt="九宮格投球機台成品" style="left:110px;top:556px;width:560px;height:468px;--d:.4s">
+<img class="ph r" src="assets/img/draw3.jpg" alt="跑步計數機設計圖" style="left:720px;top:200px;width:440px;height:326px;--d:.2s"><img class="ph r" src="assets/img/make3.jpg" alt="計時跑步機成品" style="left:720px;top:556px;width:440px;height:468px;--d:.5s">
+<img class="ph r x" src="assets/img/mold.jpg" alt="學生灌模的作品排滿走廊" style="right:0;top:0;width:700px;height:1080px;object-position:60% 50%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);--d:.3s"></section>
+
+<section class="slide" data-t="想變瘦嗎？" data-court="0" data-note="讓老師自己讀完整面牆，尤其是電話底下那一行括號：不會有專人為您服務。&#10;這是語文課、藝文課，也是行銷。">
+<img class="art" src="assets/img/show.jpg" alt="學生手繪的機台廣告：想變瘦嗎？那就來吧！">
+<p class="p slam b" data-court="0" style="right:0;bottom:70px;background:var(--mag);color:#fff;font-size:52px;padding:22px 90px 26px 60px;--d:1.2s">學生自己寫的廣告文案</p></section>
+
+<section class="slide" data-t="STEAM 在哪裡？" data-note="不是先想「我要湊齊五個字母」，而是解一個問題時，需要什麼就去找那一科。&#10;S 體適能與 BMI；T micro:bit 與無線；E 感測誤差、上下限、機台結構；A 機台彩繪、灌模、文案；M 統計圖、誤差率、餘數。&#10;問老師：哪一個字母拿掉，機台就做不出來？">
+<h2 class="p m r" style="left:110px;top:80px">少了哪一個字母，機台做不出來？</h2>
+<div class="p" style="left:110px;top:300px;display:grid;grid-template-columns:repeat(5,320px);gap:20px">
+<div class="r" style="--d:.1s"><p class="num bl" style="font-size:300px">S</p><p class="b" style="margin-top:40px">體適能<br>BMI</p></div>
+<div class="r" style="--d:.2s"><p class="num mg" style="font-size:300px">T</p><p class="b" style="margin-top:40px">micro:bit<br>無線廣播</p></div>
+<div class="r" style="--d:.3s"><p class="num gr" style="font-size:300px">E</p><p class="b" style="margin-top:40px">實測、修正<br>雷雕與結構</p></div>
+<div class="r" style="--d:.4s"><p class="num o" style="font-size:300px">A</p><p class="b" style="margin-top:40px">彩繪、灌模<br>廣告文案</p></div>
+<div class="r" style="--d:.5s"><p class="num" style="font-size:300px">M</p><p class="b" style="margin-top:40px">讀統計圖<br>算誤差率</p></div></div></section>
+
+<section class="slide" data-t="走出一間教室" data-note="112 學年度推廣到士東、麗山、內湖、明湖四校，22 班、600 人次。&#10;士東與麗山發展成無線拔河；明湖四年級做簡化版，並跨班分享。&#10;重點：題目帶得走，做法可以改。內湖的做法請口頭補充。">
+<div class="p slam num o" style="left:100px;top:110px;font-size:460px">600</div>
+<p class="p r b" style="left:1010px;top:300px;font-size:64px;line-height:1.4;--d:.4s">人次　22 班<br>4 所學校</p>
+<p class="p r" style="left:116px;top:620px;font-size:54px;--d:.6s"><b class="bl">士東、麗山</b>　改成無線拔河</p>
+<p class="p r" style="left:116px;top:720px;font-size:54px;--d:.75s"><b class="mg">明湖</b>　四年級做簡化版，再去跨班分享</p>
+<p class="p r b" style="left:116px;top:870px;font-size:54px;--d:1s">同一個題目，長出不同的版本。</p>
+<p class="p cap r" style="left:1360px;bottom:40px">112 學年度：士東、麗山、內湖、明湖</p></section>
+
+<section class="slide" data-t="換成你的學生" data-note="分組 5 分鐘，每組填完四格。灰字是這門課的答案，給老師當例子。&#10;提醒：第三格最重要。量不準的時候，是改機器，還是改問題？&#10;高中可以往下挖：畫加速度曲線、自己訂門檻、比較不同門檻的誤判與漏判。&#10;請兩組分享。約 10 分鐘。">
+<h2 class="p l r" style="left:110px;top:70px">換成<span class="o">你的學生</span>呢？</h2>
+<button class="btn sm p r" data-timer="300" style="left:1440px;top:105px;min-width:300px">5 分鐘</button>
+<div class="p" style="left:110px;top:270px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:36px 60px">
+<div class="r" style="--d:.1s;border-top:12px solid var(--blue);padding-top:20px;height:330px"><p class="b" style="font-size:50px">他們身上，有什麼真的問題？</p><p class="s" style="color:var(--soft)">我們的：體能掉下來了</p></div>
+<div class="r" style="--d:.2s;border-top:12px solid var(--mag);padding-top:20px;height:330px"><p class="b" style="font-size:50px">用什麼量得到它？</p><p class="s" style="color:var(--soft)">我們的：握在手上的晃動</p></div>
+<div class="r" style="--d:.3s;border-top:12px solid var(--green);padding-top:20px;height:330px"><p class="b" style="font-size:50px">量不準的時候，怎麼辦？</p><p class="s" style="color:var(--soft)">我們的：不求準，改成好玩</p></div>
+<div class="r" style="--d:.4s;border-top:12px solid var(--orange);padding-top:20px;height:330px"><p class="b" style="font-size:50px">做好了，誰會來用？</p><p class="s" style="color:var(--soft)">我們的：兒童節來闖關的同學</p></div></div></section>
+
+<section class="slide" data-t="收束" data-court="0" data-note="主課程到這裡結束。時間到就停在這頁。&#10;還有 20 分鐘以上，按下一步接 AI＋Scratch。">
+<img class="art r" src="assets/img/closing.jpg" alt="孩子們一起往上跳，天空的方塊聚成向上的箭頭">
+<h2 class="p xl" style="left:110px;top:200px"><span class="r" style="display:block;--d:.3s">機器不準。</span><span class="r g" style="display:block;--d:.7s">孩子動了。</span></h2>
+<p class="p r b" style="left:118px;top:640px;font-size:48px;line-height:1.5;--d:1.2s">題目是他們的，<br>答案才會是他們的。</p>
+<p class="p r cap" style="left:118px;top:900px;font-size:30px;--d:1.5s">周凡淇　臺北市數位學習中心</p></section>
+
+<!-- === 選配：AI＋Scratch === -->
+<section class="slide" data-opt data-t="下雨了" data-court="0" data-note="選配段，約 20 分鐘。同一個題目的下一個版本：雨天操場不能用、場地不夠，怎麼運動？&#10;這次不用 micro:bit，用鏡頭、鑑別式 AI 和 Scratch。">
+<img class="art r" src="assets/img/rain.jpg" alt="雨天，孩子在室內對著筆電鏡頭做動作">
+<h2 class="p xl" style="left:110px;top:230px"><span class="r" style="display:block;--d:.3s">下雨了。</span><span class="r bl" style="display:block;--d:.6s">怎麼動？</span></h2>
+<p class="p r b" style="left:118px;top:640px;font-size:46px;line-height:1.5;--d:1s">同一個題目，<br>換一種技術再做一次。</p></section>
+
+<section class="slide" data-t="規則是誰寫的？" data-note="micro:bit 版：人寫規則，晃動超過門檻就加一。&#10;AI 版：人給例子，機器自己找出分界。這就是鑑別式 AI：分辨「這是哪一類」，不是生成新的東西。&#10;問老師：深蹲「蹲到底」，寫規則容易，還是給例子容易？">
+<h2 class="p l" style="left:110px;top:100px"><span class="r" style="display:block">「動了」，誰說了算？</span></h2>
+<div class="p r" style="left:110px;top:340px;width:800px;--d:.2s"><p class="cap" style="font-size:34px">micro:bit</p><p class="b o" style="font-size:108px;line-height:1.3">我寫規則</p><p class="s">晃動超過門檻，就加一。</p></div>
+<div class="p" data-step="1" style="left:1000px;top:340px;width:800px"><p class="cap" style="font-size:34px">鑑別式 AI</p><p class="b bl" style="font-size:108px;line-height:1.3">我給例子</p><p class="s">這樣算有做到，這樣不算。<br>機器自己找出分界。</p></div>
+<p class="p b" data-step="2" style="left:116px;top:800px;font-size:60px">「怎樣才算做到」，還是人決定的。</p></section>
+
+<section class="slide" data-t="先練垃圾，再練魚" data-note="不要一開始就上真實問題。先用分垃圾練一次訓練模型的流程，再用一缸魚練第二次並分組發表。&#10;兩次練習後，學生才知道：樣本太少、樣本偏了，模型就會笨。&#10;流程出自 AI 精進課程：Code.org 認識鑑別式 AI → 垃圾 → 魚 → 運動。">
+<img class="ph r x" src="assets/img/ai_trash.jpg" alt="學生合作訓練分類模型" style="right:0;top:0;width:1060px;height:1080px;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);--d:.1s">
+<h2 class="p l" style="left:110px;top:140px"><span class="r" style="display:block">先教它</span><span class="r gr" style="display:block;--d:.15s">分垃圾，</span><span class="r" style="display:block;--d:.4s">再教它</span><span class="r bl" style="display:block;--d:.55s">認魚。</span></h2>
+<p class="p r" style="left:116px;top:760px;--d:.9s">練過兩次，<br>才輪到自己的身體。</p></section>
+
+<section class="slide" data-t="設計自己的動作" data-court="0" data-note="回到體育館，分組設計核心肌群的運動。先用身體做過，才知道哪些動作鏡頭分得出來。&#10;這一步沒有電腦。">
+<img class="art" src="assets/img/ai_gym.jpg" alt="學生分組設計核心肌群運動">
+<h2 class="p l slam" style="left:0;top:90px;background:var(--blue);color:#fff;padding:26px 70px 34px 110px;--d:.4s">先用身體，設計動作</h2></section>
+
+<section class="slide" data-t="訓練自己的模型" data-court=".1" data-note="Teachable Machine 的姿勢模型。每個動作一類，學生輪流站到綠幕前錄樣本。畫面上有一類 30 筆、34 筆，也有一類只有 16 筆。&#10;問老師：只錄一個同學，換別人做會怎樣？">
+<img class="ph r x" src="assets/img/ai_pose.jpg" alt="學生用 Teachable Machine 訓練姿勢模型" style="right:0;top:0;width:1260px;height:1080px;object-position:40% 50%;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)">
+<h2 class="p l" style="left:110px;top:150px"><span class="r" style="display:block;--d:.2s">一個動作，</span><span class="r mg" style="display:block;--d:.35s">錄 30 筆。</span></h2>
+<p class="p b" data-step="1" style="left:116px;top:560px;font-size:46px;line-height:1.5">只錄一個人，<br>換別人做，<br>它認得出來嗎？</p></section>
+
+<section class="slide" data-t="哎呀好可惜" data-court=".1" data-note="把模型接進 OSEP（Scratch 介面），變成遊戲：骰到數字 1，玩家要做出 1 號動作。這位同學做成 2 號，貓咪說：哎呀好可惜。&#10;跟 micro:bit 那次一樣，最後都回到「好玩」。">
+<img class="ph r" src="assets/img/ai_game.jpg" alt="學生作品：骰到數字就做出對應動作的 Scratch 遊戲" style="left:0;top:0;width:1330px;height:1080px;object-position:20% 50%;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)">
+<h2 class="p l" style="left:1370px;top:180px;font-size:100px"><span class="r" style="display:block;--d:.3s">骰到 1，</span><span class="r" style="display:block;--d:.45s">做成 2。</span></h2>
+<p class="p r b mg" style="left:1330px;top:510px;font-size:76px;line-height:1.35;--d:.9s">「哎呀<br>好可惜」</p>
+<p class="p r cap" style="left:1310px;bottom:70px;font-size:30px;--d:1.1s">姿勢模型接上 OSEP<br>（Scratch 介面）</p></section>
+
+<section class="slide" data-t="題目沒變" data-gl="動|560|0|760|36" data-note="工具從 micro:bit 換成 AI，題目一直是同一個。&#10;所以要先挑題目，再挑工具。謝謝大家。">
+<h2 class="p xl" style="left:110px;top:230px"><span class="r" style="display:block">工具換了。</span><span class="r o" style="display:block;--d:.4s">題目沒換。</span></h2>
+<div class="p fb g b" style="left:1200px;top:150px;font-size:600px;line-height:1.2">動</div>
+<p class="p r b" style="left:118px;top:680px;font-size:48px;line-height:1.5;--d:.9s">先挑一個值得解的問題，<br>再挑工具。</p>
+<p class="p r cap" style="left:118px;top:910px;font-size:30px;--d:1.2s">謝謝大家　周凡淇　臺北市數位學習中心</p></section>
+</main></div>
+<div id="note"></div><nav id="toc" aria-label="目錄"></nav>
+<script src="assets/vendor/three.min.js"></script><script src="deck.js"></script>
+</body></html>

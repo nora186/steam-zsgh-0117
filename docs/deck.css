@@ -1,0 +1,63 @@
+:root{--stage-bg:#F3F5F2;--slide-bg:transparent;--ink:#0E1538;--soft:#4B5272;--orange:#FF5A00;--green:#00775C;--blue:#1746FF;--mag:#E0218A;--yel:#FFC400;
+--led:linear-gradient(100deg,var(--blue),#8A2BE2 38%,var(--mag) 66%,var(--orange));--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);font-weight:500;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+/* === 舞台底：球場線 + 3D 畫布 === */
+.deck-stage{background:var(--stage-bg)}
+#court{position:absolute;left:-960px;top:-960px;width:3840px;height:3000px;max-width:none;max-height:none;opacity:.2;transition:transform 1.4s var(--ease),opacity .8s;transform-origin:50% 50%}
+#gl{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+.slide{transition:opacity .45s;z-index:2}
+/* === 文字 === */
+.p{position:absolute}
+h1,h2{font-weight:900;letter-spacing:-.02em;line-height:1.14}
+.xxl{font-size:230px;line-height:1.04}.xl{font-size:158px;line-height:1.12}.l{font-size:112px}.m{font-size:78px;line-height:1.22}
+p,li{font-size:40px;line-height:1.55;font-weight:500}
+.b{font-weight:900}.s{font-size:32px}.cap{font-size:25px;color:var(--soft);font-weight:500;line-height:1.5}
+.g{background:var(--led);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.o{color:var(--orange)}.bl{color:var(--blue)}.gr{color:var(--green)}.mg{color:var(--mag)}
+.num{font-weight:900;letter-spacing:-.05em;line-height:.86;font-variant-numeric:tabular-nums}
+a{color:var(--blue)}
+/* === 滿版圖 === */
+.art{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;max-width:none}
+.ph{position:absolute;object-fit:cover;max-width:none;max-height:none;box-shadow:0 40px 80px -30px rgba(14,21,56,.45)}
+/* === 進場 === */
+.r{opacity:0;transform:translateY(70px)}.r.x{transform:translateX(-120px)}.r.z{transform:scale(.7)}
+.active .r{opacity:1;transform:none;transition:opacity .7s var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+[data-step]{opacity:0!important;transform:translateY(60px) scale(.94)}
+[data-step].on{opacity:1!important;transform:none;transition:opacity .4s,transform .7s var(--ease)}
+.slam{opacity:0;transform:scale(2.4)}.active .slam{opacity:1;transform:none;transition:opacity .18s var(--d,0s),transform .45s cubic-bezier(.2,1.5,.4,1) var(--d,0s)}
+/* === 按鈕與開關 === */
+.btn{border:0;background:var(--orange);color:#fff;font-weight:900;font-size:44px;padding:26px 52px;border-radius:18px;cursor:pointer;box-shadow:0 12px 0 #B83F00;transition:transform .08s,box-shadow .08s}
+.btn:active,.btn.hit{transform:translateY(10px);box-shadow:0 2px 0 #B83F00}
+.btn.sm{font-size:32px;padding:16px 34px;box-shadow:0 8px 0 #B83F00}
+.btn:focus-visible,.sw:focus-visible,.tab:focus-visible{outline:6px solid var(--blue);outline-offset:6px}
+.sw{display:flex;align-items:center;gap:26px;border:0;background:none;font-size:40px;font-weight:700;cursor:pointer;text-align:left}
+.sw i{width:112px;height:60px;border-radius:40px;background:#B9BFD0;position:relative;transition:.25s}
+.sw i::after{content:"";position:absolute;left:7px;top:7px;width:46px;height:46px;border-radius:50%;background:#fff;transition:.25s}
+.sw[aria-checked=true] i{background:var(--green)}.sw[aria-checked=true] i::after{left:59px}
+.tab{border:0;background:none;font-size:36px;font-weight:700;color:var(--soft);padding:8px 4px;margin-right:44px;border-bottom:8px solid transparent;cursor:pointer}
+.tab[aria-pressed=true]{color:var(--ink);border-color:var(--orange)}
+input.n{width:250px;font-size:64px;font-weight:900;text-align:center;border:0;border-bottom:10px solid var(--orange);background:transparent;outline:none}
+/* === 積木 === */
+.blk{display:inline-block;border-radius:10px;padding:18px 26px;color:#fff;font-weight:700;font-size:34px;line-height:1.3;white-space:nowrap}
+.blk .blk{display:block;width:max-content;margin:14px 0 6px 6px;border-radius:8px}
+.blk u{text-decoration:none;background:#fff;color:#222;border-radius:40px;padding:0 20px;margin:0 6px}
+.blk em{font-style:normal;background:rgba(0,0,0,.2);border-radius:40px;padding:2px 20px;margin:0 4px}
+.k-in{background:#D400D4}.k-var{background:#DC143C}.k-if{background:#00A4A6}.k-loop{background:#00AA00}.k-radio{background:#E3008C}
+/* === 右緣燈條（進度）=== */
+#bar{position:absolute;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column-reverse;gap:9px;z-index:5}
+#bar i{width:16px;height:46px;border-radius:4px;background:rgba(14,21,56,.12);transition:background .5s,box-shadow .5s}
+/* === 講者工具（舞台外）=== */
+#note{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:6px solid var(--orange);padding:22px 40px;font-size:22px;line-height:1.65;z-index:50;display:none;white-space:pre-line}
+#note b{float:right;margin-left:30px;font-variant-numeric:tabular-nums}
+#toc{position:fixed;inset:0;background:#F3F5F2;z-index:60;display:none;overflow:auto;padding:36px 50px;columns:3 300px}
+#toc h3{font-size:22px;margin:0 0 10px;color:var(--orange)}#toc button{display:block;width:100%;text-align:left;border:0;background:none;font-size:19px;padding:8px 0;cursor:pointer;break-inside:avoid}
+#toc button:hover{color:var(--orange)}
+.show{display:block!important}
+@media (prefers-reduced-motion:reduce){.r,.slam{transform:none}}
+.fb{display:none}.nogl .fb{display:block}
+.grow{transform:scaleY(0);transform-box:fill-box;transform-origin:bottom}.active .grow{transform:none;transition:transform .9s var(--ease)}
+.drop{animation:drop .6s var(--ease) backwards}@keyframes drop{from{opacity:0;transform:translateY(-160px)}}
+.wave{animation:wave 1.6s linear infinite;transform-box:fill-box;transform-origin:left center}@keyframes wave{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(1.25)}}
+.blink{animation:blink 1.6s steps(1) infinite}@keyframes blink{50%{fill:#D5DAE4}}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跳 20 下</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#F3F5F2;color:#0E1538;min-height:100dvh;padding:28px 24px 40px;display:flex;flex-direction:column;gap:20px;text-align:center}
+h1{font-size:34px;font-weight:900}#n{font-size:min(52vw,34vh);font-weight:900;line-height:.95;letter-spacing:-.05em;color:#FF5A00;font-variant-numeric:tabular-nums;transition:transform .1s}
+#n.hit{transform:scale(1.15)}p{font-size:18px;line-height:1.6}
+button{border:0;border-radius:16px;font-family:inherit;font-weight:900;font-size:24px;padding:20px;background:#FF5A00;color:#fff;box-shadow:0 8px 0 #B83F00;width:100%}
+button:active{transform:translateY(6px);box-shadow:0 2px 0 #B83F00}
+.seg{display:flex;gap:8px}.seg button{font-size:18px;padding:12px;background:#dfe3ea;color:#0E1538;box-shadow:none}.seg button[aria-pressed=true]{background:#1746FF;color:#fff}
+#res{font-size:24px;font-weight:900;color:#E0218A;min-height:36px}input{font-family:inherit;font-weight:900;font-size:28px;width:110px;text-align:center;border:0;border-bottom:5px solid #FF5A00;background:none}
+</style></head><body>
+<h1>手機握緊，跳 20 下</h1>
+<div id="n" aria-live="polite">0</div>
+<button id="go">開始</button>
+<div><p style="margin-bottom:8px">晃多大才算一下？</p><div class="seg" id="seg"><button data-g="5">小</button><button data-g="10" aria-pressed="true">中</button><button data-g="17">大</button></div></div>
+<p>我自己數 <input id="real" type="number" inputmode="numeric" value="20" min="1" aria-label="自己數的次數"> 下</p>
+<div id="res"></div>
+<p id="msg" style="color:#4B5272">次數只留在你的手機上，不會傳出去。</p>
+<script>
+// 用加速度的大小判斷「晃了一下」：超過門檻算一次，至少隔 0.28 秒才算下一次
+const $=s=>document.querySelector(s);let n=0,g=10,on=false,last=0,armed=true,seen=false;
+function draw(){$('#n').textContent=n;const r=+$('#real').value;$('#res').textContent=n&&!on&&r>0?`誤差 ${Math.round(Math.abs(n-r)/r*100)}%`:''}
+function move(e){const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;seen=true;if(!on)return;
+ const m=Math.abs(Math.hypot(a.x,a.y,a.z)-9.8),t=performance.now();
+ if(m<g*.6)armed=true;
+ if(armed&&m>g&&t-last>280){last=t;armed=false;n++;draw();$('#n').classList.add('hit');setTimeout(()=>$('#n').classList.remove('hit'),110)}}
+$('#go').onclick=async()=>{if(on){on=false;$('#go').textContent='再來一次';return draw()}
+ try{const D=window.DeviceMotionEvent;if(!D)throw 0;if(D.requestPermission&&await D.requestPermission()!=='granted')throw 1}
+ catch(e){$('#msg').textContent='這支手機沒有開放動作感測。請和旁邊的人一起用一支，或到瀏覽器設定允許「動作與方向」。';return}
+ addEventListener('devicemotion',move);n=0;on=true;$('#go').textContent='停';draw();
+ setTimeout(()=>{if(!seen)$('#msg').textContent='收不到動作資料。請改用手機的 Safari 或 Chrome 開啟，不要用 LINE 內建瀏覽器。'},1500)};
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=+b.dataset.g;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#real').oninput=draw;
+</script></body></html>

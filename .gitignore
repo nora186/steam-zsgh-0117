@@ -1,0 +1,4 @@
+art/**/*.png
+art/**/codex.log
+art/**/last.txt
+.DS_Store
